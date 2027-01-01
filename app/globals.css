@@ -1,0 +1,880 @@
+@import "tailwindcss";
+
+:root {
+	--background: #ffffff;
+	--foreground: #171717;
+}
+
+@theme {
+	/* Brand Colors */
+	--color-brand: #2F80FF;
+	--color-brand-darker: #5865F2;
+	--color-brand-purple: #8B5CF6;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+	background: var(--background);
+	color: var(--foreground);
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+
+.footer-background {
+	background:
+		radial-gradient(
+			ellipse 55% 65% at 85% 50%,
+			rgba(27, 64, 139, 0.22) 0%,
+			transparent 80%
+		),
+		radial-gradient(
+			ellipse 50% 80% at 5% 100%,
+			rgba(22, 91, 180, 0.15) 0%,
+			transparent 75%
+		),
+		linear-gradient(
+			135deg,
+			#0b1530 0%,
+			#0a122b 55%,
+			#0b1532 100%
+		);
+}
+
+
+
+.group-section {
+	background-image: url("/images/problem-background.png");
+	background-size: cover;
+	background-position: center center;
+	background-repeat: no-repeat;
+}
+
+
+.approach-background {
+	background:
+		radial-gradient(
+			ellipse 0% 20% at 50% 40%,
+			rgba(54, 133, 255, 0.95) 0%,
+			rgba(38, 105, 221, 0.75) 45%,
+			transparent 100%
+		),
+		linear-gradient(
+			180deg,
+			#050e2c 0%,
+			#102c66 20%,
+			#2875df 43%,
+			#a9cfff 66%,
+			#eaf3ff 82%,
+			#ffffff 100%
+		);
+}
+
+
+
+.services-background {
+	background:
+		linear-gradient(
+			170deg,
+			#ffffff 0%,
+			#f5f9ff 55%,
+			#edf4ff 100%
+		);
+}
+
+
+
+.final-cta-background {
+    background:
+        radial-gradient(
+            ellipse 100% 100% at 50% 0%,
+            rgba(232, 245, 255, 0.5) 0%,
+            rgba(232, 245, 255, 0.95) 45%,
+            transparent 100%
+        ),
+        linear-gradient(
+            180deg,
+            #f8fbff 0%,
+            #f3f8ff 50%,
+            #eaf5ff 100%
+        );
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   HEADER ENTRANCE ANIMATION
+======================================== */
+
+@keyframes headerFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+
+.header-logo-reveal {
+    animation: headerFadeIn 0.6s ease-out both;
+    animation-delay: 0.1s;
+}
+
+/* Desktop navigation */
+
+.header-nav-reveal {
+    animation: headerFadeIn 0.6s ease-out both;
+}
+
+/* Staggered navigation delays */
+
+.header-delay-1 {
+    animation-delay: 0.2s;
+}
+
+.header-delay-2 {
+    animation-delay: 0.3s;
+}
+
+.header-delay-3 {
+    animation-delay: 0.4s;
+}
+
+.header-delay-4 {
+    animation-delay: 0.5s;
+}
+
+/* Mobile menu button */
+
+.header-menu-reveal {
+    animation: headerFadeIn 0.6s ease-out both;
+    animation-delay: 0.2s;
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    .header-logo-reveal,
+    .header-nav-reveal,
+    .header-menu-reveal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   FOOTER SCROLL ANIMATIONS
+======================================== */
+
+.footer-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+        opacity 0.7s ease-out,
+        transform 0.7s ease-out;
+    transition-delay: var(--footer-delay, 0ms);
+}
+
+.footer-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer staggered delays */
+
+.footer-delay-1 {
+    --footer-delay: 0ms;
+}
+
+.footer-delay-2 {
+    --footer-delay: 100ms;
+}
+
+.footer-delay-3 {
+    --footer-delay: 200ms;
+}
+
+.footer-delay-4 {
+    --footer-delay: 300ms;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .footer-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   RELEAZ — HERO ANIMATIONS
+======================================== */
+
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-artwork-reveal {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes hero-glow {
+    0%, 100% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.hero-fade-up {
+    opacity: 0;
+    animation: hero-fade-up 650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-artwork-reveal {
+    opacity: 0;
+    animation: hero-artwork-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-glow {
+    animation: hero-glow 6s ease-in-out infinite;
+}
+
+/* Animation delays */
+
+.hero-delay-1 {
+    animation-delay: 100ms;
+}
+
+.hero-delay-2 {
+    animation-delay: 200ms;
+}
+
+.hero-delay-3 {
+    animation-delay: 300ms;
+}
+
+.hero-delay-4 {
+    animation-delay: 400ms;
+}
+
+.hero-delay-5 {
+    animation-delay: 500ms;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-fade-up,
+    .hero-artwork-reveal,
+    .hero-glow {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+
+
+/* Hero entrance animations */
+@keyframes hero-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes hero-fade-right {
+    from {
+        opacity: 0;
+        transform: translateX(36px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.hero-animate {
+    opacity: 0;
+    animation: hero-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-animate-image {
+    opacity: 0;
+    animation: hero-fade-right 900ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 {
+    animation-delay: 150ms;
+}
+
+.hero-delay-2 {
+    animation-delay: 300ms;
+}
+
+.hero-delay-3 {
+    animation-delay: 450ms;
+}
+
+.hero-delay-4 {
+    animation-delay: 600ms;
+}
+
+.hero-delay-5 {
+    animation-delay: 750ms;
+}
+
+.hero-delay-6 {
+    animation-delay: 900ms;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .hero-animate,
+    .hero-animate-image {
+        opacity: 1;
+        animation: none;
+        transform: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Problem section scroll animations */
+.problem-reveal,
+.problem-reveal-image {
+    opacity: 1;
+}
+
+.problem-reveal.is-visible {
+    animation: hero-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.problem-reveal-image.is-visible {
+    animation: hero-fade-right 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.problem-card-1 {
+    animation-delay: 100ms !important;
+}
+
+.problem-card-2 {
+    animation-delay: 200ms !important;
+}
+
+.problem-card-3 {
+    animation-delay: 300ms !important;
+}
+
+.problem-card-4 {
+    animation-delay: 400ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .problem-reveal.is-visible,
+    .problem-reveal-image.is-visible {
+        opacity: 1;
+        animation: none;
+        transform: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Approach section animations */
+@keyframes approach-image-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.approach-reveal.is-visible {
+    animation: hero-fade-up 800ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.approach-reveal-image.is-visible {
+    animation: approach-image-reveal 1000ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.approach-delay-1 {
+    animation-delay: 150ms !important;
+}
+
+.approach-delay-2 {
+    animation-delay: 300ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .approach-reveal.is-visible,
+    .approach-reveal-image.is-visible {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Services section scroll animations */
+.services-reveal.is-visible {
+    animation: hero-fade-up 800ms
+        cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.services-delay-1 {
+    animation-delay: 100ms !important;
+}
+
+.services-delay-2 {
+    animation-delay: 200ms !important;
+}
+
+.services-delay-3 {
+    animation-delay: 300ms !important;
+}
+
+.services-delay-4 {
+    animation-delay: 400ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .services-reveal.is-visible {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Website System section animations */
+.website-reveal.is-visible {
+    animation: hero-fade-up 800ms
+        cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.website-reveal-image.is-visible {
+    animation: approach-image-reveal 1000ms
+        cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.website-delay-1 {
+    animation-delay: 100ms !important;
+}
+
+.website-delay-2 {
+    animation-delay: 200ms !important;
+}
+
+.website-delay-3 {
+    animation-delay: 300ms !important;
+}
+
+.website-delay-4 {
+    animation-delay: 400ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .website-reveal.is-visible,
+    .website-reveal-image.is-visible {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   PROCESS SECTION SCROLL ANIMATIONS
+======================================== */
+
+.process-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.7s ease-out,
+        transform 0.7s ease-out;
+    transition-delay: var(--process-delay, 0ms);
+}
+
+.process-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered delays */
+
+.process-delay-01 {
+    --process-delay: 0ms;
+}
+
+.process-delay-02 {
+    --process-delay: 100ms;
+}
+
+.process-delay-03 {
+    --process-delay: 200ms;
+}
+
+.process-delay-04 {
+    --process-delay: 300ms;
+}
+
+.process-delay-05 {
+    --process-delay: 400ms;
+}
+
+.process-delay-06 {
+    --process-delay: 500ms;
+}
+
+/* Illustration animation */
+
+.process-reveal-image {
+    opacity: 0;
+    transform: scale(0.9);
+    transition:
+        opacity 0.8s ease-out,
+        transform 0.8s ease-out;
+}
+
+.process-reveal-image.is-visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .process-reveal,
+    .process-reveal-image {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   WHY RELEAZ SECTION SCROLL ANIMATIONS
+======================================== */
+
+.why-reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition:
+        opacity 0.7s ease-out,
+        transform 0.7s ease-out;
+    transition-delay: var(--why-delay, 0ms);
+}
+
+.why-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered animation delays */
+
+.why-delay-1 {
+    --why-delay: 0ms;
+}
+
+.why-delay-2 {
+    --why-delay: 100ms;
+}
+
+.why-delay-3 {
+    --why-delay: 200ms;
+}
+
+.why-delay-4 {
+    --why-delay: 300ms;
+}
+
+/* Main illustration */
+
+.why-reveal-image {
+    opacity: 0;
+    transform: translateX(35px) scale(0.97);
+    transition:
+        opacity 0.9s ease-out,
+        transform 0.9s ease-out;
+    transition-delay: 150ms;
+}
+
+.why-reveal-image.is-visible {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .why-reveal,
+    .why-reveal-image {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================
+   FINAL CTA SECTION SCROLL ANIMATIONS
+======================================== */
+
+.cta-reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 0.7s ease-out,
+        transform 0.7s ease-out;
+    transition-delay: var(--cta-delay, 0ms);
+}
+
+.cta-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Staggered animation delays */
+
+.cta-delay-1 {
+    --cta-delay: 0ms;
+}
+
+.cta-delay-2 {
+    --cta-delay: 100ms;
+}
+
+.cta-delay-3 {
+    --cta-delay: 200ms;
+}
+
+.cta-delay-4 {
+    --cta-delay: 300ms;
+}
+
+.cta-delay-5 {
+    --cta-delay: 400ms;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    .cta-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
